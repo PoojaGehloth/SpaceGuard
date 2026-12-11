@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceGuard | Command Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="logo">✦</span>
+            <div>
+                <h1>SPACEGUARD</h1>
+                <p>SPACECRAFT COMMAND VALIDATION SYSTEM</p>
+            </div>
+        </div>
+        <div class="system-status">
+            <span class="dot"></span> SYSTEM ONLINE
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <p class="eyebrow">AUTOMATA THEORY PROJECT</p>
+            <h2>Mission Control Dashboard</h2>
+            <p>Validate spacecraft command sequences using a
+               5-state Deterministic Finite Automaton.</p>
+        </section>
+
+        <section class="panel input-panel">
+            <h3>Command Sequence Validator</h3>
+            <p>Enter a sequence using the symbols below.</p>
+
+            <div class="symbols">
+                <span><b>c</b> Close</span>
+                <span><b>p</b> Propulsion</span>
+                <span><b>d</b> Deploy</span>
+                <span><b>s</b> Standby / Resume</span>
+            </div>
+
+            <label for="command">COMMAND INPUT</label>
+            <div class="input-row">
+                <input id="command" type="text"
+                       placeholder="Example: cdp" autocomplete="off">
+                <button id="validateBtn">VALIDATE</button>
+            </div>
+            <p id="error" class="error"></p>
+        </section>
+
+        <section class="panel result-panel">
+            <h3>Validation Result</h3>
+            <div id="result" class="result neutral">
+                Awaiting command sequence...
+            </div>
+            <p id="resultDescription">
+                Enter a command sequence and click Validate.
+            </p>
+
+            <h3 class="subheading">State Transition Path</h3>
+            <div id="path" class="path">
+                No simulation performed yet.
+            </div>
+
+            <h3 class="subheading">Execution Log</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Input</th>
+                            <th>Current State</th>
+                            <th>Next State</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log">
+                        <tr>
+                            <td colspan="4">No data available</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel states-panel">
+            <h3>Automaton State Information</h3>
+            <div class="state-grid">
+                <div class="state-card">
+                    <b>q0</b><span>Initial State</span>
+                </div>
+                <div class="state-card">
+                    <b>q1</b><span>Compartment Closed</span>
+                </div>
+                <div class="state-card">
+                    <b>q2</b><span>Propulsion Activated</span>
+                </div>
+                <div class="state-card danger-state">
+                    <b>q3</b><span>Safety Violation</span>
+                </div>
+                <div class="state-card">
+                    <b>q4</b><span>Standby State</span>
+                </div>
+            </div>
+            <p class="note">
+                Final states: q0, q1, q2, q4 |
+                Non-final state: q3
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        SPACEGUARD · DFA-BASED COMMAND VALIDATION
+        <br>Automata Theory and Applications
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

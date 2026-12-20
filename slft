@@ -1,0 +1,61 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class LoginFunctionalTest {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    @BeforeEach
+    public void setUp() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    @Test
+    public void testValidUserLogin() {
+        driver.get("https://vvce.ion-education.in/login");
+
+        WebElement usernameField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//input[@type='text' or @name='username' or contains(@placeholder,'Username')]")
+                )
+        );
+        WebElement passwordField = driver.findElement(
+                By.cssSelector("input[type='password']")
+        );
+        WebElement loginButton = driver.findElement(
+                By.xpath("//button[contains(normalize-space(),'Sign In') or @type='submit']")
+        );
+
+        usernameField.sendKeys("YOUR_VVCE_USERNAME");
+        passwordField.sendKeys("YOUR_VVCE_PASSWORD");
+        loginButton.click();
+
+        boolean redirectedFromLogin = wait.until(
+                ExpectedConditions.not(ExpectedConditions.urlContains("/login"))
+        );
+
+        assertTrue(redirectedFromLogin,
+                "Login failed: user remained on the /login page.");
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

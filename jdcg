@@ -72,3 +72,6 @@ pipeline {
         }
     }
 }
+docker --version
+where.exe docker
+docker pull python:3.11-slim
